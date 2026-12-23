@@ -10,7 +10,7 @@ const body = files.map((f) => { const s = lf(fs.readFileSync(path.join(T, f), "u
 fs.writeFileSync(path.join(out, "remotionforpharmacafe-SKILL.md"), `${md.trimEnd()}\n\n---\n\n# โค้ดเทมเพลต (แตกไฟล์ด้วย unpack.mjs ในข้อ 1 ไม่ต้องอ่านทั้งหมด)\n\n${body}\n`);
 const st = path.join(out, "_zip"), d = path.join(st, "remotionforpharmacafe"); fs.rmSync(st, { recursive: true, force: true });
 for (const f of files) { fs.mkdirSync(path.dirname(path.join(d, "template", f)), { recursive: true }); fs.copyFileSync(path.join(T, f), path.join(d, "template", f)); }
-fs.writeFileSync(path.join(d, "SKILL.md"), md);
+fs.writeFileSync(path.join(d, "SKILL.md"), md); fs.copyFileSync(path.join(root, "LICENSE"), path.join(d, "LICENSE"));
 const zip = path.join(out, "remotionforpharmacafe.zip"); fs.rmSync(zip, { force: true });
 // bsdtar writes forward slashes, so the zip opens correctly on a Mac too
 execFileSync(process.platform === "win32" ? "C:/Windows/System32/tar.exe" : "bsdtar", ["-a", "-c", "-f", zip, "-C", st, "remotionforpharmacafe"]);

@@ -182,3 +182,5 @@ npm run render
 - ElevenLabs เฉพาะคนที่อยากได้เสียงพากย์ AI: https://elevenlabs.io
 
 Remotion ใช้ฟรีสำหรับบุคคลและบริษัทไม่เกิน 3 คน บริษัทใหญ่กว่านั้นต้องซื้อ license: https://www.remotion.dev/docs/license
+
+Skill นี้ใช้ license MIT, Copyright (c) 2026 wannabellsoft-cloud: https://github.com/wannabellsoft-cloud/remotionforpharmacafe/blob/main/LICENSE

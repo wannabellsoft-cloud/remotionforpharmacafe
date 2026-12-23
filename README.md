@@ -37,3 +37,7 @@ git clone https://github.com/wannabellsoft-cloud/remotionforpharmacafe ~/.claude
 - ใช้คลิปคนอื่นต้องขออนุญาตและใส่เครดิต อย่าให้เห็นข้อมูลคนไข้
 - Remotion ฟรีสำหรับบุคคลและบริษัทไม่เกิน 3 คน ใหญ่กว่านั้นดู [license](https://www.remotion.dev/docs/license)
 - ทดสอบแล้วบน Windows กับ Claude Code ส่วน Mac และ Codex ยังไม่ได้ทดสอบ เจอปัญหาแจ้งใน Issues ได้
+
+## License
+
+[MIT](LICENSE) ใช้ แก้ และแจกต่อได้ ขอแค่คงชื่อเจ้าของและข้อความ license ไว้ ส่วน Remotion, ffmpeg และตัวอื่นมี license ของตัวเอง
