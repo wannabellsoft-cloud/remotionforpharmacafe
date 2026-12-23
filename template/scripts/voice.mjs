@@ -2,7 +2,7 @@
 //   node scripts/voice.mjs files              your own recordings: voice/<id>.m4a / .mp3 / .wav (best for a pharmacist)
 //   node scripts/voice.mjs eleven <voiceId>   ElevenLabs, key in .env as ELEVENLABS_API_KEY=…
 //   node scripts/voice.mjs silent             no voice: text at reading speed
-// script.json: { title, approved, sources[], theme, cover:{lines}, lines:[{ id, scene, say, cap:["บรรทัด|บรรทัด", …], hi?, hold? }] }
+// script.json: { title, approved, approvedBy, approvedOn, sources[], theme, cover:{lines}, lines:[{ id, scene, say, cap:["บรรทัด|บรรทัด", …], hi?, hold? }] }
 import fs from "node:fs";
 import { ff } from "./ff.mjs";
 const [mode, voiceId] = process.argv.slice(2), s = JSON.parse(fs.readFileSync("script.json", "utf8")), SR = 48000, LEAD = 0.2, GAP = 0.35, END = 2.2;
@@ -42,5 +42,5 @@ w.write("RIFF", 0); w.writeUInt32LE(36 + N * 2, 4); w.write("WAVEfmt ", 8); w.wr
 let o = 44; for (const a of pcm) for (const v of a) { w.writeInt16LE(v, o); o += 2; }
 fs.writeFileSync("public/voice.wav", w);
 const dur = +t.toFixed(2);
-fs.writeFileSync("project.json", JSON.stringify({ title: s.title, credit: "", look: "free", approved: s.approved === true, sources: s.sources, voice: mode !== "silent", footageEnd: dur, duration: dur, theme: s.theme, cover: s.cover, beats, captions }, null, 1));
+fs.writeFileSync("project.json", JSON.stringify({ title: s.title, credit: "", look: "free", approved: s.approved === true, approvedBy: s.approvedBy, approvedOn: s.approvedOn, sources: s.sources, voice: mode !== "silent", footageEnd: dur, duration: dur, theme: s.theme, cover: s.cover, beats, captions }, null, 1));
 console.log(`project.json: ${beats.length} scenes, ${dur} s`); beats.forEach((b) => console.log(`${b.scene.padEnd(10)} ${b.from} – ${b.to}  (${(b.to - b.from).toFixed(1)} s)`));

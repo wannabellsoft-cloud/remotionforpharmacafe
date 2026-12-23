@@ -7,6 +7,7 @@ if (topic) {
   if (!(p.sources ?? []).length) bad.push("a clip made from a topic needs `sources` (at least one page that was really read)");
   if (p.approved === undefined) bad.push("`approved` is missing: false until the pharmacist has read the script");
   else if (!p.approved) console.log("! draft: the label stays on the picture until the pharmacist approves the script (\"approved\": true)");
+  if (p.approved && !(p.approvedBy && p.approvedOn)) bad.push("`approved` is true but `approvedBy` / `approvedOn` (who read the script, and when) are missing — the draft label stays on");
   if (p.beats.some((b) => b.type !== "scene")) bad.push("without footage every beat must be type scene");
 }
 const frames = fs.existsSync("public/frames") ? fs.readdirSync("public/frames").length : 0;

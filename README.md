@@ -28,7 +28,7 @@ git clone https://github.com/wannabellsoft-cloud/remotionforpharmacafe ~/.claude
 
 | | |
 |---|---|
-| AI ลงให้ | [Remotion](https://github.com/remotion-dev/remotion), [three.js](https://github.com/mrdoob/three.js), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), ฟอนต์ไทยจาก Google Fonts |
+| AI ลงให้ | [Remotion](https://github.com/remotion-dev/remotion), [three.js](https://github.com/mrdoob/three.js), [ffmpeg](https://github.com/eugeneware/ffmpeg-static), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), ฟอนต์ไทยจาก Google Fonts |
 | มีหรือไม่มีก็ได้ | [Remotion Skills](https://github.com/remotion-dev/skills), [ElevenLabs](https://elevenlabs.io) (เสียงพากย์ AI มีค่าใช้จ่าย) |
 
 ## ก่อนโพสต์

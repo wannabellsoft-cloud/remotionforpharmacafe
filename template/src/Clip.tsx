@@ -205,7 +205,8 @@ const useFonts = () => {
   return ok;
 };
 
-/** Stays on the picture until a pharmacist has approved the script ("approved": true) */
+const isDraft = (p: Project) => p.approved !== undefined && !(p.approved && p.approvedBy && p.approvedOn);
+/** Stays on the picture until a pharmacist has approved the script ("approved": true + approvedBy + approvedOn) */
 const Draft = () => <div style={{ position: "absolute", left: 0, right: 0, top: 56, textAlign: "center" }}><span style={{ fontFamily: BODY, fontWeight: 700, fontSize: 32, color: "#20232b", background: "#ffd92b", borderRadius: 10, padding: "8px 22px" }}>ร่าง รอเภสัชกรตรวจบท</span></div>;
 
 export const Clip: React.FC<{ p: Project }> = ({ p }) => {
@@ -225,7 +226,7 @@ export const Clip: React.FC<{ p: Project }> = ({ p }) => {
       {b.type === "sheet" && <Pins b={b} p={p} />}
       <Writer p={p} />
       {!b.hideCaptions && <Caps caps={p.captions} pencil={p.theme.pencil} />}
-      {p.approved === false && <Draft />}
+      {isDraft(p) && <Draft />}
       {p.voice !== false && <Sequence durationInFrames={Math.floor(p.footageEnd * 30)} layout="none"><Audio src={staticFile("voice.wav")} /></Sequence>}
       <Audio src={staticFile("sfx.wav")} />
     </AbsoluteFill>
@@ -235,7 +236,7 @@ export const Clip: React.FC<{ p: Project }> = ({ p }) => {
 export const Cover: React.FC<{ p: Project }> = ({ p }) => {
   const ok = useFonts(), { cover: c, theme } = p;
   if (!ok) return null;
-  if (!p.video || !c.focus) return <AbsoluteFill style={{ backgroundColor: theme.paper }}><Backdrop p={p} b={p.beats[0]} t={0} len={1} /><CoverScene p={p} b={p.beats[0]} t={1} len={1} />{p.approved === false && <Draft />}</AbsoluteFill>;
+  if (!p.video || !c.focus) return <AbsoluteFill style={{ backgroundColor: theme.paper }}><Backdrop p={p} b={p.beats[0]} t={0} len={1} /><CoverScene p={p} b={p.beats[0]} t={1} len={1} />{isDraft(p) && <Draft />}</AbsoluteFill>;
   const size = fit(c.lines, HEAD, 700, 190, 940), vw = 1080 * c.focus.zoom, vh = (vw * p.video.height) / p.video.width, H = 1240;
   return (
     <AbsoluteFill style={{ backgroundColor: theme.paper, overflow: "hidden" }}>

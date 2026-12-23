@@ -35,6 +35,9 @@ export type Project = {
   look?: "paper" | "free";
   /** clip made from a topic: false until a pharmacist has read the script — a draft label stays on the picture */
   approved?: boolean;
+  /** who read the script and the date; without both, the draft label stays on */
+  approvedBy?: string;
+  approvedOn?: string;
   sources?: string[];
   /** where the footage stops; after it the last frame holds under the end card */
   footageEnd: number;
